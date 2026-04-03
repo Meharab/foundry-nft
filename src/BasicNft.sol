@@ -4,12 +4,12 @@ import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 
 pragma solidity ^0.8.18;
 
-contract BasicNft is ERC721 {
+contract BasicNFT is ERC721 {
 
     uint256 private s_tokenCounter;
     mapping(uint256 => string) private s_tokenIdToUri;
 
-    constructor() ERC721("BasicNFT", "BFT") {
+    constructor() ERC721("Doggie", "PUG") {
         s_tokenCounter = 0;
     }
 
