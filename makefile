@@ -35,6 +35,8 @@ coverage :; forge coverage
 
 fork :; forge test --fork-url $(SEPOLIA_RPC_URL)
 
+env :; source .env
+
 anvil :; anvil -m 'test test test test test test test test test test test junk' --steps-tracing --block-time 1
 
 NETWORK_ARGS := --rpc-url http://localhost:8545 --private-key $(DEFAULT_ANVIL_KEY) --broadcast
@@ -50,7 +52,7 @@ mint:
 	@forge script script/Interactions.s.sol:MintBasicNFT ${NETWORK_ARGS}
 
 deployMood:
-	@forge script script/DeployMoodNft.s.sol:DeployMoodNft $(NETWORK_ARGS)
+	@forge script script/DeployMoodNft.s.sol:DeployMoodNFT $(NETWORK_ARGS)
 
 mintMoodNft:
 	@forge script script/Interactions.s.sol:MintMoodNft $(NETWORK_ARGS)
@@ -60,3 +62,9 @@ flipMoodNft:
 
 deployWithAccount:
 	@forge script script/DeployBasicNft.s.sol:DeployBasicNFT --rpc-url $(SEPOLIA_RPC_URL) --account $(ACC) --broadcast --verify --etherscan-api-key $(ETHERSCAN_API_KEY) -vvvvv
+
+mintAnvil:
+	@cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 "mintNft()" --private-key ac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80 --rpc-url http://localhost:8545
+
+flipAnvil:
+	@cast send 0x5FbDB2315678afecb367f032d93F642f64180aa3 "flipMood(uint256)" 0 --private-key $(PRI) --rpc-url $(RPC)
