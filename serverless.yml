@@ -1,0 +1,26 @@
+service: defender-as-code-test-project
+configValidationMode: error
+frameworkVersion: '3'
+provider:
+  name: defender
+  stage: ${opt:stage, 'dev'}
+  stackName: mystack
+  ssot: false
+custom:
+  config: ${file(secrets.${self:provider.stage}.yml)}
+defender:
+  key: ${self:custom.config.keys.api}
+  secret: ${self:custom.config.keys.secret}
+resources:
+  actions: {}
+  policies: {}
+  contracts: {}
+  relayers: {}
+  relayer-groups: {}
+  notifications: {}
+  monitors: {}
+  forked-networks: {}
+  private-networks: {}
+  block-explorer-api-keys: {}
+plugins:
+  - '@openzeppelin/defender-as-code'

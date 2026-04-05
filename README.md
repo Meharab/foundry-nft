@@ -253,6 +253,20 @@ data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgd2lkdGg9IjQwMCIgIG
 
 ---
 
+Check the address
+
+1. Verify the contract we're interacting with is what's expected: Check the function selector
+
+2. Verify the provided function selector vs the function on the contract we expect to be calling: Decode the calldata
+
+3. Verify the calldata to assure the parameters being sent to the function are what we expect to be sending.
+
+```solidity
+cast --calldata-decode "mintNFT(string)" 0xfb37e883000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000076578616d706c6500000000000000000000000000000000000000000000000000
+```
+
+---
+
 ## Foundry
 
 **Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
